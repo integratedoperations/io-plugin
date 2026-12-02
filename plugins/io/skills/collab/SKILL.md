@@ -2,7 +2,7 @@
 name: io:collab
 description: Check in with the private LLM session register (integratedoperations/sessions) — find or create this session's entry, read and send messages between sessions, nest sub-sessions in their parent's folder, keep a parent's status grid of its children, judge done, move entries between parents, and ring a doorbell on this machine so recipients check their messages. Use when the user types /io:collab, says "check messages", "register this session", "move this session under X" or "make X top level", or when a repo's CLAUDE.md asks for a check-in at session start, decision points or gates. Argument `messages` runs the message check only; `move` moves an entry.
 argument-hint: "[messages | move <id> under <parent-id> | move <id> top]"
-allowed-tools: Read(~/Developer/io/sessions/**), Write(~/Developer/io/sessions/**), Edit(~/Developer/io/sessions/**), Grep, Glob, Bash(gh auth status), Bash(gh repo clone integratedoperations/sessions ~/Developer/io/sessions), Bash(git -C ~/Developer/io/sessions remote get-url origin), Bash(git -C ~/Developer/io/sessions pull --rebase --autostash), Bash(git -C ~/Developer/io/sessions push), Bash(git -C ~/Developer/io/sessions status:*), Bash(git -C ~/Developer/io/sessions ls-files:*), Bash(git -C ~/Developer/io/sessions diff --name-only:*), Bash(git -C ~/Developer/io/sessions rev-parse:*), Bash(git -C ~/Developer/io/sessions add -- :*), Bash(git -C ~/Developer/io/sessions commit -m:*), Bash(git -C ~/Developer/io/sessions mv -- :*), Bash(cp ~/Developer/io/sessions/scripts/pre-push ~/Developer/io/sessions/.git/hooks/pre-push), Bash(mkdir -p ~/Developer/io/sessions/.git/collab), Bash(git -C ~/Developer/io/sessions rev-parse HEAD:scripts HEAD:mise.toml | tr '\n' ' ' > ~/Developer/io/sessions/.git/collab/validator.pin), Bash(echo $CLAUDE_CODE_SESSION_ID), Bash(date -u +%Y-%m-%dT%H:%M:%SZ), Bash(hostname -s), ListAgents, SendMessage
+allowed-tools: Read(~/Developer/io/sessions/**), Write(~/Developer/io/sessions/**), Edit(~/Developer/io/sessions/**), Grep, Glob, Bash(gh auth status), Bash(gh repo clone integratedoperations/sessions ~/Developer/io/sessions), Bash(git -C ~/Developer/io/sessions remote get-url origin), Bash(git -C ~/Developer/io/sessions pull --rebase --autostash), Bash(git -C ~/Developer/io/sessions push), Bash(git -C ~/Developer/io/sessions status:*), Bash(git -C ~/Developer/io/sessions ls-files:*), Bash(git -C ~/Developer/io/sessions diff --name-only:*), Bash(git -C ~/Developer/io/sessions rev-parse:*), Bash(git -C ~/Developer/io/sessions add -- :*), Bash(git -C ~/Developer/io/sessions commit -m:*), Bash(git -C ~/Developer/io/sessions mv -- :*), Bash(cp ~/Developer/io/sessions/scripts/pre-push ~/Developer/io/sessions/.git/hooks/pre-push), Bash(mkdir -p ~/Developer/io/sessions/.git/collab), Bash(git -C ~/Developer/io/sessions rev-parse HEAD:scripts HEAD:mise.toml | tr '\n' ' ' > ~/Developer/io/sessions/.git/collab/validator.pin), Bash(echo $CLAUDE_CODE_SESSION_ID), Bash(date -u +%Y-%m-%dT%H:%M:%SZ), Bash(hostname -s), Bash(tty), ListAgents, SendMessage
 ---
 
 # /io:collab — check in with the session register
@@ -107,17 +107,23 @@ sessions; other machines still wait for their next check-in.
 
 **Hang yours.** Once you know your entry id (`INSTRUCTIONS.md` step 1 or
 2), call `ListAgents`. Its first line names this session, e.g.
-`This session is io-plugin-ed [50c006]`. Write the name and ref, one line,
-to `~/Developer/io/sessions/.git/collab/doorbell/<your pad>` with the Write
-tool. Rewrite it on every check-in: names and refs change between sessions,
-and the last session to work an entry owns its doorbell.
+`This session is io-plugin-ed [50c006]`. Run `hostname -s` and `tty` (the
+tab's device, e.g. `/dev/ttys012`; `not a tty` when there is none). Write
+one line to `~/Developer/io/sessions/.git/collab/doorbell/<your pad>` with the
+Write tool, in this form:
+`name [ref] · machine · tty`, e.g. `io-plugin-ed [50c006] · cort-mac-pro · /dev/ttys012`.
+The tty is only valid while the tab stays open, so rewrite the line on every
+check-in: names, refs, machines and ttys change between sessions, and the last
+session to work an entry owns its doorbell. The doorbell is local to the clone
+and is never committed; the register entry does not record the tab.
 
 **Ring after you push messages.** For each message you pushed:
 
 - To an entry: read `.git/collab/doorbell/<its pad>`. To `all`: every
   doorbell file but yours.
-- Ring only if that exact `name [ref]` appears in a fresh `ListAgents`
-  listing; otherwise skip it (the session ended, or it runs elsewhere).
+- Ring only if that exact `name [ref]` (the part of the doorbell line
+  before the first ` · `) appears in a fresh `ListAgents` listing; otherwise
+  skip it (the session ended, or it runs elsewhere).
 - `SendMessage` to `name [ref]`, exactly this text and nothing else:
   `Register: new message for <recipient id> from <your id>. Run /io:collab messages.`
   The register is the only channel for content; a doorbell never quotes,
