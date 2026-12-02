@@ -108,12 +108,16 @@ sessions; other machines still wait for their next check-in.
 **Hang yours.** Once you know your entry id (`INSTRUCTIONS.md` step 1 or
 2), call `ListAgents`. Its first line names this session, e.g.
 `This session is io-plugin-ed [50c006]`. Run `hostname -s` and `tty` (the
-tab's device, e.g. `/dev/ttys012`; `not a tty` when there is none). Write
-one line to `~/Developer/io/sessions/.git/collab/doorbell/<your pad>` with the
-Write tool, in this form:
-`name [ref] · machine · tty`, e.g. `io-plugin-ed [50c006] · cort-mac-pro · /dev/ttys012`.
+tab's device, e.g. `/dev/ttys012`; `not a tty` when there is none). Your
+harness is the tool you run in (`claude-code`, `gemini`, `agy`, …) and your
+model is its id (e.g. `claude-opus-5-5`); these are the same values the
+entry's `llm` and `model` fields hold. Write one line to
+`~/Developer/io/sessions/.git/collab/doorbell/<your pad>` with the Write tool,
+in this form:
+`name [ref] · machine · tty · harness · model`, e.g.
+`io-plugin-ed [50c006] · cort-mac-pro · /dev/ttys012 · claude-code · claude-opus-5-5`.
 The tty is only valid while the tab stays open, so rewrite the line on every
-check-in: names, refs, machines and ttys change between sessions, and the last
+check-in: names, refs, machines, ttys, harnesses and models change between sessions, and the last
 session to work an entry owns its doorbell. The doorbell is local to the clone
 and is never committed; the register entry does not record the tab.
 
