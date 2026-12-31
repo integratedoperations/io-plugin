@@ -1,6 +1,6 @@
 {
   "name": "io",
-  "description": "Skills shared across the io workspace — write the context file a fresh session starts from (/io:new), check in with the private session register and exchange messages between LLM sessions (/io:collab), triage failing Elixir tests as regression/stale/flaky (/io:fix-tests), and find evidence-backed first customers from public signals (/io:find-customer)",
+  "description": "Skills shared across the io workspace — write the context file a fresh session starts from (/io:new), check in with the private session register and exchange messages between LLM sessions (/io:collab), triage failing Elixir tests as regression/stale/flaky (/io:fix-tests), find evidence-backed first customers from public signals (/io:find-customer), and build a complete Interrogator driver plus simulator, open its pull request, and prove the pair on a running Interrogator and Augur (/io:driver)",
   "keywords": [
     "augur",
     "customer-discovery",
@@ -13,7 +13,9 @@
     "session",
     "collab",
     "messages",
-    "session-register"
+    "session-register",
+    "driver",
+    "simulator"
   ],
   "author": {
     "name": "Cort Fritz"
