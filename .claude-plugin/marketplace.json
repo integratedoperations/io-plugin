@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "io",
-      "description": "io-workspace skills — first-customer discovery (find-customer), failing-test triage (fix-tests), new-session handoff (new), Augur worktrees (worktree), the session register (collab), and a complete Interrogator driver plus simulator (driver)",
+      "description": "io-workspace skills — first-customer discovery (find-customer), failing-test triage (fix-tests), new-session handoff (new), Augur worktrees (worktree), the session register (collab), a complete Interrogator driver plus simulator (driver), and architecture rules with targets kept out of code-writing prompts (arc)",
       "author": {
         "name": "Cort Fritz"
       },
@@ -23,7 +23,8 @@
         "prospecting",
         "testing",
         "handoff",
-        "worktree"
+        "worktree",
+        "architecture"
       ]
     }
   ]

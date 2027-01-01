@@ -13,6 +13,8 @@ plugin (`io`).
 | `/io:fix-tests` | Triage failing ExUnit tests as regression / stale / flaky and drive each to the right resolution. |
 | `/io:find-customer` | Find and qualify evidence-backed first customers from public signals. |
 | `/io:driver` | Build a complete Interrogator sensor or effector plugin and its paired simulator, open the pull request, and prove the pair on a running Interrogator and Augur. |
+| `/io:worktree` | Create or destroy an isolated Augur dev worktree with its own branch, port block, and databases. |
+| `/io:arc` | Read accepted architecture rules and guidance, keep targets out of code-writing prompts, and load the Elixir or Rust pack that matches the files. |
 
 Remote: <https://github.com/integratedoperations/io-plugin> (public).
 
